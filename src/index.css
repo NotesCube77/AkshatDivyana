@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Ink & Bloom — a light keepsake over the un-tinted floral photograph. */
+  --bg-primary: #fdfbfd;
+  --bg-card: rgba(255, 255, 255, 0.45);
+  --text-main: #1c191d;
+  --text-muted: #524652;
+  --accent-color: #7d5a78;
+  --accent-text: #573c55;
+  --on-accent: #fdfbfd;
+
+  /* Supplied burgundy paper reference, reused as a subtle luminance texture. */
+  --envelope-texture: url('../9e0face257730c18c7393077eefa081e.jpg');
+  --envelope-burgundy: #5c0c19;
+  --envelope-burgundy-deep: #3e0710;
+  --wax-gold: #d6a75f;
+
+  /* Derived tones stay inside the ink, plum, and glass family. */
+  --shadow-deep: rgba(28, 25, 29, 0.14);
+  --edge-light: rgba(255, 255, 255, 0.7);
+}
+
+@theme {
+  --font-display: "Gloock", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  /* Tailwind-facing aliases: paper is now deep ink, not cream. */
+  --color-ink: var(--text-main);
+  --color-paper: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent-color);
+  --color-accent-ink: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-primary);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The only background layer: full brightness, fixed, crisp, never tinted. */
+.floral-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-primary);
+  background-image: url('/Florals%20Jpg%20Vol1%204.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+::selection {
+  background: var(--accent-color);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border: 3px solid var(--bg-primary);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #684967;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.eyebrow-rail {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.soft-shadow {
+  box-shadow: 0 24px 70px var(--shadow-deep);
+}
+
+.floating-glass {
+  box-shadow: 0 12px 30px rgba(28, 25, 29, 0.16);
+}
+
+/* A tactile burgundy envelope textured from the supplied reference image.
+   Only the envelope is painted; the floral page behind it stays clear. */
+.envelope-shell {
+  width: min(86vw, 320px);
+  aspect-ratio: 1.5;
+  perspective: 900px;
+  filter: drop-shadow(0 20px 30px rgba(28, 25, 29, 0.28));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-back,
+.envelope-flap,
+.envelope-pocket {
+  position: absolute;
+  display: block;
+  border-radius: 16px;
+  background-repeat: no-repeat;
+}
+
+.envelope-back {
+  inset: 0;
+  border: 1px solid rgba(255, 221, 190, 0.16);
+  background-image:
+    linear-gradient(145deg, rgba(255, 226, 190, 0.1), rgba(0, 0, 0, 0.3)),
+    var(--envelope-texture);
+  background-color: var(--envelope-burgundy);
+  background-position: center, 0 0;
+  background-size: 100% 100%, 245% 260%;
+  background-blend-mode: soft-light, luminosity;
+}
+
+.envelope-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -18px 26px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 222, 184, 0.1);
+  pointer-events: none;
+}
+
+.envelope-flap {
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 58%;
+  border-bottom: 1px solid rgba(255, 218, 178, 0.16);
+  background-image:
+    linear-gradient(165deg, rgba(255, 232, 198, 0.16), rgba(0, 0, 0, 0.24) 72%),
+    var(--envelope-texture);
+  background-color: var(--envelope-burgundy);
+  background-position: center, 0 0;
+  background-size: 100% 100%, 245% 260%;
+  background-blend-mode: soft-light, luminosity;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope-flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 232, 198, 0.14), transparent 44%, rgba(0, 0, 0, 0.34));
+  pointer-events: none;
+}
+
+.envelope-pocket {
+  inset: auto 0 0;
+  z-index: 4;
+  height: 76%;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 223, 188, 0.06) 34%, rgba(0, 0, 0, 0.14)),
+    var(--envelope-texture);
+  background-color: var(--envelope-burgundy-deep);
+  background-position: center, 0 100%;
+  background-size: 100% 100%, 245% 260%;
+  background-blend-mode: soft-light, luminosity;
+  clip-path: polygon(0 25%, 50% 63%, 100% 25%, 100% 100%, 0 100%);
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.44), rgba(0, 0, 0, 0.12) 38%, transparent 72%);
+  pointer-events: none;
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.26), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.26));
+  pointer-events: none;
+}
+
+.envelope-seal {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  place-items: center;
+  border: 1px solid rgba(255, 242, 203, 0.55);
+  border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%;
+  background-image:
+    radial-gradient(circle at 32% 26%, rgba(255, 247, 216, 0.75), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(88, 43, 6, 0.3)),
+    var(--envelope-texture);
+  background-color: var(--wax-gold);
+  background-position: center, center, 49% 54%;
+  background-size: 100% 100%, 100% 100%, 278% 304%;
+  background-blend-mode: screen, soft-light, normal;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.58),
+    inset 0 -5px 9px rgba(28, 25, 29, 0.42),
+    0 8px 16px rgba(0, 0, 0, 0.36);
+  color: #5a3510;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 238, 188, 0.82), 0 -1px 1px rgba(58, 25, 0, 0.55);
+}
+
+.envelope-cue {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 5;
+  color: rgba(255, 238, 207, 0.92);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* One reserved stage holds both states, so mounting the letter never moves the
+   envelope. The sheet is an absolutely positioned overlay that can glide down
+   behind the pocket without changing document flow. */
+.letter-stage {
+  height: 620px;
+}
+
+.letter-carrier {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 620px;
+}
+
+.letter-anchor {
+  position: absolute;
+  right: 0;
+  bottom: 220px;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.letter-glass {
+  width: 100%;
+  border-radius: 22px;
+  color: var(--text-main);
+  text-align: left;
+  transform-origin: bottom center;
+}
+
+.letter-copy {
+  padding: 30px 32px 32px;
+  color: var(--text-main);
+}
+
+.envelope-anchor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin-inline: auto;
+  margin-top: 0;
+}
+
+/* The glass shell is sized inline; these vars keep it responsive. */
+.memory-pill {
+  --pill-w: 224px;
+  --pill-h: 104px;
+  display: flex;
+  box-shadow: 0 12px 28px rgba(28, 25, 29, 0.12);
+  transition: translate 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.memory-pill:hover,
+.memory-pill:focus-within {
+  translate: 0 -7px;
+}
+
+.memory-pill-button {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pill-arrow {
+  transition: translate 220ms ease, color 220ms ease;
+}
+
+.memory-pill:hover .pill-arrow {
+  translate: 3px -3px;
+  color: var(--accent-color);
+}
+
+.memory-pill.is-open {
+  box-shadow: 0 14px 32px rgba(125, 90, 120, 0.2);
+}
+
+.pill-number {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(125, 90, 120, 0.45);
+  border-radius: 50%;
+  color: var(--accent-color);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.memory-pill:hover .pill-number {
+  background: rgba(125, 90, 120, 0.1);
+}
+
+.photo-frame {
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, 0.82);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 55px rgba(28, 25, 29, 0.16);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty-memory {
+  position: relative;
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed rgba(125, 90, 120, 0.42);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(125, 90, 120, 0.12), transparent 65%),
+    rgba(255, 255, 255, 0.38);
+  text-align: center;
+}
+
+.empty-memory::before,
+.empty-memory::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(125, 90, 120, 0.32);
+  border-radius: 999px;
+}
+
+.empty-memory::before {
+  width: 130px;
+  height: 130px;
+  top: -52px;
+  right: -36px;
+}
+
+.empty-memory::after {
+  width: 88px;
+  height: 88px;
+  bottom: -38px;
+  left: -24px;
+}
+
+.swiper-cards .swiper-slide {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.45);
+  border: 5px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 20px 55px rgba(28, 25, 29, 0.16);
+}
+
+.swiper-cards .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reveal-line {
+  transform-origin: left center;
+}
+
+@media (max-width: 640px) {
+  .letter-copy {
+    padding: 24px;
+  }
+
+  .envelope-shell {
+    width: min(84vw, 300px);
+  }
+
+  .memory-pill {
+    --pill-w: 190px;
+    --pill-h: 88px;
+  }
+
+  .memory-pill-button {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .pill-number {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

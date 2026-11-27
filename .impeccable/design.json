@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T14:00:00Z",
+  "title": "Design System: 7 Months With Divyana — Ink & Bloom",
+  "extensions": {
+    "colorMeta": {
+      "bg-primary": {
+        "role": "neutral",
+        "displayName": "Soft Paper White",
+        "canonical": "#fdfbfd",
+        "tonalRamp": [
+          "oklch(36% 0.01 330)",
+          "oklch(48% 0.01 330)",
+          "oklch(62% 0.01 330)",
+          "oklch(74% 0.01 330)",
+          "oklch(84% 0.01 330)",
+          "oklch(91% 0.01 330)",
+          "oklch(96% 0.01 330)",
+          "oklch(99% 0.005 330)"
+        ]
+      },
+      "bg-card": {
+        "role": "neutral",
+        "displayName": "White Glass",
+        "canonical": "rgba(255, 255, 255, 0.45)",
+        "tonalRamp": [
+          "oklch(40% 0.01 330 / 0.45)",
+          "oklch(52% 0.01 330 / 0.45)",
+          "oklch(64% 0.01 330 / 0.45)",
+          "oklch(74% 0.01 330 / 0.45)",
+          "oklch(83% 0.01 330 / 0.45)",
+          "oklch(90% 0.005 330 / 0.45)",
+          "oklch(96% 0.005 330 / 0.45)",
+          "oklch(100% 0 330 / 0.45)"
+        ]
+      },
+      "text-main": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal Ink",
+        "canonical": "#1c191d",
+        "tonalRamp": [
+          "oklch(18% 0.01 330)",
+          "oklch(30% 0.01 330)",
+          "oklch(44% 0.01 330)",
+          "oklch(58% 0.01 330)",
+          "oklch(72% 0.01 330)",
+          "oklch(84% 0.01 330)",
+          "oklch(92% 0.01 330)",
+          "oklch(98% 0.01 330)"
+        ]
+      },
+      "accent-color": {
+        "role": "primary",
+        "displayName": "Dusty Plum",
+        "canonical": "#7d5a78",
+        "tonalRamp": [
+          "oklch(26% 0.05 330)",
+          "oklch(38% 0.06 330)",
+          "oklch(50% 0.07 330)",
+          "oklch(62% 0.06 330)",
+          "oklch(73% 0.05 330)",
+          "oklch(82% 0.04 330)",
+          "oklch(91% 0.02 330)",
+          "oklch(97% 0.01 330)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Slate Plum",
+        "canonical": "#524652",
+        "tonalRamp": [
+          "oklch(22% 0.02 330)",
+          "oklch(34% 0.03 330)",
+          "oklch(46% 0.03 330)",
+          "oklch(58% 0.03 330)",
+          "oklch(70% 0.02 330)",
+          "oklch(80% 0.02 330)",
+          "oklch(90% 0.01 330)",
+          "oklch(96% 0.005 330)"
+        ]
+      },
+      "accent-text": {
+        "role": "neutral",
+        "displayName": "Accent Ink",
+        "canonical": "#573c55",
+        "tonalRamp": [
+          "oklch(24% 0.05 330)",
+          "oklch(36% 0.06 330)",
+          "oklch(48% 0.07 330)",
+          "oklch(60% 0.06 330)",
+          "oklch(72% 0.05 330)",
+          "oklch(82% 0.04 330)",
+          "oklch(91% 0.02 330)",
+          "oklch(97% 0.01 330)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero '7 Months' and large declarations in Gloock."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings in Gloock, 36px rising to 48px at sm."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chapter, card, and dialog titles in Gloock."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy in Manrope, narrow measures with 1.7–1.9 leading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "11px uppercase semibold micro-copy in Manrope, 0.2–0.34em tracking, in slate plum or accent ink."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Private marginalia in Caveat, in accent ink or deep ink, not a substitute for display or body."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft-shadow",
+        "value": "0 24px 70px rgba(28, 25, 29, 0.14)",
+        "purpose": "Feature highlight card and memory dialog panel."
+      },
+      {
+        "name": "floating-pill",
+        "value": "0 12px 28px rgba(28, 25, 29, 0.12)",
+        "purpose": "Month pills travelling the route."
+      },
+      {
+        "name": "photo-mat",
+        "value": "0 20px 55px rgba(28, 25, 29, 0.16)",
+        "purpose": "Real photographs in translucent white five-border mats."
+      },
+      {
+        "name": "archive-slide",
+        "value": "0 20px 55px rgba(28, 25, 29, 0.16)",
+        "purpose": "Cards in the Swiper deck."
+      },
+      {
+        "name": "route-glow",
+        "value": "filter: drop-shadow(0 0 10px rgba(125, 90, 120, 0.28))",
+        "purpose": "Live plum highlight over the always-visible plum connecting route."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Section and dialog reveal transitions."
+      },
+      {
+        "name": "letter-spring",
+        "value": "spring(stiffness: 190, damping: 20, mass: 0.7)",
+        "purpose": "Hero per-letter entrance with blur and rotateX."
+      },
+      {
+        "name": "pill-transition",
+        "value": "220ms ease",
+        "purpose": "Month-pill border, background, translate, and arrow movement."
+      },
+      {
+        "name": "route-scrub",
+        "value": "scrollYProgress 0 to 1, offset start start to end end",
+        "purpose": "Horizontal travel, path draw, and 01/07 counter."
+      },
+      {
+        "name": "archive-autoplay",
+        "value": "3200ms delay, pauseOnMouseEnter, disableOnInteraction false",
+        "purpose": "Swiper card deck; disabled under reduced motion."
+      },
+      {
+        "name": "reduced-duration",
+        "value": "0.01s",
+        "purpose": "Dialog and finale transitions when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Floating Song Pill",
+      "kind": "button",
+      "refersTo": "button-song-pill",
+      "description": "Skiper25 waveform droplet built with simple-liquid-glass interactive refraction; five deep-ink equalizer bars loop while the opt-in song plays and settle flat when paused. A thin ink indicator line and label sit above it and crossfade away as a scroll-linked Motion spring tucks the droplet into the footer top-right glass edge. Reduced motion keeps it centred.",
+      "html": "<div class=\"ds-song-droplet\"><button class=\"ds-song-wave\" aria-label=\"Play Tum Ho Toh\" aria-pressed=\"false\"><span class=\"ds-bar\"></span><span class=\"ds-bar\"></span><span class=\"ds-bar\"></span><span class=\"ds-bar\"></span><span class=\"ds-bar\"></span></button><span class=\"ds-song-label\"><span class=\"ds-song-line\"></span>music</span></div>",
+      "css": ".ds-song-droplet { position:fixed; bottom:24px; left:50%; z-index:50; display:flex; width:56px; height:56px; transform:translateX(-50%); align-items:center; justify-content:center; border-radius:999px; box-shadow:0 12px 30px rgba(28,25,29,0.16); } /* Glass color rgba(255,255,255,0.34), white/78% gradient border, and WebGL backdrop #floral-backdrop come from LiquidGlassInteractive. */ .ds-song-wave { display:grid; width:100%; height:100%; place-items:center; border:0; border-radius:999px; background:transparent; color:#1c191d; cursor:pointer; } .ds-song-wave > span { display:block; width:2px; height:4px; border-radius:999px; background:#1c191d; } .ds-song-wave > span.is-playing { animation:wave 900ms ease-in-out infinite; } @keyframes wave { 0%,100% { height:4px; } 50% { height:14px; } } .ds-song-label { position:absolute; top:-36px; left:50%; display:flex; transform:translateX(-50%); align-items:center; gap:8px; white-space:nowrap; border:1px solid rgba(255,255,255,0.7); border-radius:999px; background:rgba(255,255,255,0.55); padding:2px 10px; color:#1c191d; font-size:11px; font-weight:500; letter-spacing:0.08em; } .ds-song-line { display:block; width:8px; height:1px; background:rgba(28,25,29,0.7); } .ds-song-wave:focus-visible { outline:2px solid #7d5a78; outline-offset:2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "280 x 52px hero CTA: a simple-liquid-glass pill with a plum gradient edge that refracts the floral backdrop; deep-ink text shifts to accent ink on hover.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#journey\">Begin the seven months ↓</a>",
+      "css": ".ds-btn-outline { display:inline-flex; width:280px; height:52px; align-items:center; justify-content:center; gap:8px; border-radius:999px; color:var(--color-paper,#1c191d); font-family:var(--font-sans,'Manrope',ui-sans-serif,system-ui,sans-serif); font-size:14px; font-weight:600; text-decoration:none; box-shadow:0 12px 28px rgba(28,25,29,0.12); transition:color 220ms ease; } /* Border color rgba(125,90,120,0.78), glass color rgba(255,255,255,0.34), and backdrop #floral-backdrop come from LiquidGlassInteractive. */ .ds-btn-outline:hover { color:var(--color-accent-ink,#573c55); } .ds-btn-outline:focus-visible { outline:2px solid var(--color-accent,#7d5a78); outline-offset:4px; }"
+    },
+    {
+      "name": "Envelope Letter",
+      "kind": "interactive",
+      "refersTo": "envelope-letter",
+      "description": "Textured burgundy envelope in a transparent finale, styled from 9e0face257730c18c7393077eefa081e.jpg with fold shadows and a metallic gold wax seal. A fixed 620px stage and phased Motion variants break the seal, fold the flap in 3D, and reveal a bright refractive liquid-glass letter with deep-ink copy. Closing glides the sheet down into the pocket before the flap folds, the seal returns, and the carrier settles up, so no layout jumps.",
+      "html": "<div class=\"ds-envelope-stage\"><div class=\"ds-letter-carrier\"><article class=\"ds-letter-paper\" aria-live=\"polite\"><div class=\"ds-letter-glass\"><div class=\"ds-letter-copy\"><p>dear Divyana,</p><h2>Happy 7 Months, Divyana</h2><p>No matter how many chapters…</p></div></div></article><button class=\"ds-envelope\" aria-expanded=\"true\" aria-controls=\"final-letter\" aria-label=\"Fold the letter away\"><span class=\"ds-envelope-back\"></span><span class=\"ds-envelope-flap\"><span class=\"ds-envelope-seal\">✦</span></span><span class=\"ds-envelope-pocket\"></span><span class=\"ds-envelope-cue\">fold away</span></button></div></div>",
+      "css": ":root { --envelope-texture:url('9e0face257730c18c7393077eefa081e.jpg'); --envelope-burgundy:#5c0c19; --envelope-burgundy-deep:#3e0710; --wax-gold:#d6a75f; } .ds-envelope-stage { position:relative; width:100%; max-width:576px; height:620px; margin-top:80px; } .ds-letter-carrier { position:absolute; right:0; bottom:0; left:0; height:620px; transform:translateY(-300px); } .ds-letter-paper { position:absolute; right:0; bottom:220px; left:0; z-index:10; width:100%; max-width:540px; margin-inline:auto; border-radius:22px; color:#1c191d; text-align:left; transform-origin:bottom center; } .ds-letter-glass { width:100%; border-radius:22px; background:rgba(255,255,255,0.45); border:1px solid rgba(255,255,255,0.7); backdrop-filter:saturate(135%) url(#liquid-glass-filter); } .ds-letter-copy { padding:30px 32px 32px; color:#1c191d; } .ds-envelope { position:absolute; right:0; bottom:0; left:0; z-index:20; display:block; width:min(86vw,320px); aspect-ratio:1.5; margin-inline:auto; border:0; border-radius:16px; background:transparent; cursor:pointer; perspective:900px; filter:drop-shadow(0 20px 30px rgba(28,25,29,0.28)); -webkit-tap-highlight-color:transparent; } .ds-envelope-back, .ds-envelope-flap, .ds-envelope-pocket { position:absolute; display:block; border-radius:16px; background-repeat:no-repeat; } .ds-envelope-back { inset:0; border:1px solid rgba(255,221,190,0.16); background-color:var(--envelope-burgundy); background-image:linear-gradient(145deg,rgba(255,226,190,0.1),rgba(0,0,0,0.3)),var(--envelope-texture); background-position:center,0 0; background-size:100% 100%,245% 260%; background-blend-mode:soft-light,luminosity; } .ds-envelope-flap { inset:0 0 auto; z-index:3; height:58%; border-bottom:1px solid rgba(255,218,178,0.16); background-color:var(--envelope-burgundy); background-image:linear-gradient(165deg,rgba(255,232,198,0.16),rgba(0,0,0,0.24) 72%),var(--envelope-texture); background-position:center,0 0; background-size:100% 100%,245% 260%; background-blend-mode:soft-light,luminosity; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top center; transform-style:preserve-3d; backface-visibility:hidden; } .ds-envelope-pocket { inset:auto 0 0; z-index:4; height:76%; background-color:var(--envelope-burgundy-deep); background-image:linear-gradient(180deg,rgba(0,0,0,0.22),rgba(255,223,188,0.06) 34%,rgba(0,0,0,0.14)),var(--envelope-texture); background-position:center,0 100%; background-size:100% 100%,245% 260%; background-blend-mode:soft-light,luminosity; clip-path:polygon(0 25%,50% 63%,100% 25%,100% 100%,0 100%); } .ds-envelope-seal { position:absolute; bottom:12%; left:50%; z-index:3; display:grid; width:46px; height:46px; margin-left:-23px; place-items:center; border:1px solid rgba(255,242,203,0.55); border-radius:48% 52% 46% 54% / 52% 46% 54% 48%; background-color:var(--wax-gold); background-image:radial-gradient(circle at 32% 26%,rgba(255,247,216,0.75),transparent 34%),linear-gradient(135deg,rgba(255,255,255,0.22),rgba(88,43,6,0.3)),var(--envelope-texture); background-position:center,center,49% 54%; background-size:100% 100%,100% 100%,278% 304%; background-blend-mode:screen,soft-light,normal; box-shadow:inset 0 2px 4px rgba(255,255,255,0.58),inset 0 -5px 9px rgba(28,25,29,0.42),0 8px 16px rgba(0,0,0,0.36); color:#5a3510; font-family:var(--font-hand,'Caveat',cursive); font-size:22px; } .ds-envelope-cue { position:absolute; bottom:14px; left:50%; z-index:5; color:rgba(255,238,207,0.92); font-family:var(--font-hand,'Caveat',cursive); font-size:20px; text-shadow:0 1px 3px rgba(0,0,0,0.32); white-space:nowrap; transform:translateX(-50%); } .ds-envelope:focus-visible { outline:2px solid var(--color-accent,#7d5a78); outline-offset:4px; } @media (max-width:640px) { .ds-letter-copy { padding:24px; } .ds-envelope { width:min(84vw,300px); } }"
+    },
+    {
+      "name": "Round Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "44px frosted circular ghost control for carousel navigation.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Next photo\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg></button>",
+      "css": ".ds-icon-btn { display:grid; width:44px; height:44px; place-items:center; padding:0; border:1px solid rgba(255, 255, 255, 0.7); border-radius:50%; background:transparent; color:var(--color-paper, #1c191d); cursor:pointer; transition:border-color 220ms ease, color 220ms ease; } .ds-icon-btn:hover { border-color:var(--color-accent, #7d5a78); color:var(--color-accent, #7d5a78); } .ds-icon-btn:focus-visible { outline:2px solid var(--color-accent, #7d5a78); outline-offset:4px; }"
+    },
+    {
+      "name": "Memory Pill",
+      "kind": "button",
+      "refersTo": "memory-pill",
+      "description": "224 x 104px simple-liquid-glass month marker that refracts the shared floral backdrop, floats on the traced route, and opens that chapter.",
+      "html": "<div class=\"ds-memory-pill\"><button class=\"ds-memory-pill-button\" aria-label=\"Open memory for Month 2\"><span class=\"ds-pill-number\">02</span><span class=\"ds-pill-copy\"><span class=\"ds-pill-title\">Falling deeper</span><span class=\"ds-pill-hint\">open memory</span></span><svg class=\"ds-pill-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></button></div>",
+      "css": ".ds-memory-pill { --pill-w:224px; --pill-h:104px; display:flex; width:var(--pill-w); height:var(--pill-h); transform:translate(-50%,-50%); box-shadow:0 12px 28px rgba(28,25,29,0.12); transition:translate 220ms ease; -webkit-tap-highlight-color:transparent; } /* Glass border: white/78%, or plum/88% when focused; backdrop #floral-backdrop comes from LiquidGlassInteractive. */ .ds-memory-pill-button { display:flex; width:100%; height:100%; align-items:center; gap:14px; padding:18px 22px; border:0; background:transparent; color:var(--color-paper,#1c191d); font:inherit; text-align:left; cursor:pointer; } .ds-pill-number { display:grid; width:46px; height:46px; flex:none; place-items:center; border:1px solid rgba(125,90,120,0.45); border-radius:50%; color:var(--color-accent,#7d5a78); font-family:var(--font-hand,'Caveat',cursive); font-size:22px; line-height:1; } .ds-pill-copy { min-width:0; flex:1; } .ds-pill-title { display:block; font-size:14px; font-weight:600; } .ds-pill-hint { display:block; margin-top:4px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-muted,#524652); } .ds-pill-arrow { flex:none; color:var(--color-muted,#524652); transition:translate 220ms ease, color 220ms ease; } .ds-memory-pill:hover, .ds-memory-pill:focus-within { translate:0 -7px; } .ds-memory-pill:hover .ds-pill-arrow { translate:3px -3px; color:var(--color-accent,#7d5a78); } .ds-memory-pill:hover .ds-pill-number { background:rgba(125,90,120,0.1); } .ds-memory-pill.is-open { box-shadow:0 14px 32px rgba(125,90,120,0.2); } .ds-memory-pill-button:focus-visible { outline:2px solid var(--color-accent,#7d5a78); outline-offset:4px; } @media (max-width:640px) { .ds-memory-pill { --pill-w:190px; --pill-h:88px; } .ds-memory-pill-button { padding:14px 16px; gap:10px; } .ds-pill-number { width:38px; height:38px; font-size:19px; } }"
+    },
+    {
+      "name": "Month Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised white-glass note card for a highlighted chapter.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-kicker\">chapter 01</span><h3 class=\"ds-card-title\">The beginning</h3><p class=\"ds-card-body\">She proposed to me, I said yes, and everything was going beautifully. That was the moment our story officially began.</p></article>",
+      "css": ".ds-card { padding:28px; border:1px solid rgba(28, 25, 29, 0.18); border-radius:16px; background:var(--color-ink-soft, rgba(255, 255, 255, 0.45)); color:var(--color-paper, #1c191d); font-family:var(--font-sans, 'Manrope', ui-sans-serif, system-ui, sans-serif); } .ds-card-kicker { display:block; color:var(--color-accent, #7d5a78); font-size:11px; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; } .ds-card-title { margin:20px 0 16px; font-family:var(--font-display, 'Gloock', Georgia, serif); font-size:24px; font-weight:400; letter-spacing:-0.03em; } .ds-card-body { max-width:46ch; margin:0; font-size:15px; line-height:1.8; color:rgba(28, 25, 29, 0.8); } .ds-card:focus-within { border-color:rgba(125, 90, 120, 0.42); } @media (min-width: 640px) { .ds-card { padding:36px; } }"
+    },
+    {
+      "name": "Photo Frame",
+      "kind": "custom",
+      "refersTo": "photo-frame",
+      "description": "Five-border translucent white mat around an author-supplied memory photograph.",
+      "html": "<div class=\"ds-photo-frame\"><img src=\"/memories/memory-1.jpeg\" alt=\"One of our little memories from month 2\" /></div>",
+      "css": ".ds-photo-frame { aspect-ratio:16 / 10; overflow:hidden; border:5px solid var(--color-paper, #1c191d); border-radius:4px; background:rgba(255, 255, 255, 0.45); box-shadow:0 20px 55px rgba(28, 25, 29, 0.16); } .ds-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; }"
+    },
+    {
+      "name": "Ghost Memory Cell",
+      "kind": "custom",
+      "refersTo": "empty-memory",
+      "description": "Designed placeholder for chapters with no saved photograph.",
+      "html": "<div class=\"ds-ghost-cell\"><div class=\"ds-ghost-inner\"><span class=\"ds-ghost-number\">01</span><span class=\"ds-ghost-hand\">a little space for this memory</span><span class=\"ds-ghost-label\">photo to be added </span></div></div>",
+      "css": ".ds-ghost-cell { position:relative; display:grid; min-height:180px; place-items:center; overflow:hidden; padding:24px; border:1px dashed rgba(125, 90, 120, 0.42); border-radius:12px; background:radial-gradient(circle at 50% 40%, rgba(125, 90, 120, 0.12), transparent 65%); text-align:center; } .ds-ghost-cell::before, .ds-ghost-cell::after { content:''; position:absolute; border:1px solid rgba(125, 90, 120, 0.32); border-radius:999px; } .ds-ghost-cell::before { width:130px; height:130px; top:-52px; right:-36px; } .ds-ghost-cell::after { width:88px; height:88px; bottom:-38px; left:-24px; } .ds-ghost-inner { position:relative; z-index:1; } .ds-ghost-number { display:block; font-family:var(--font-display, 'Gloock', Georgia, serif); font-size:48px; letter-spacing:-0.05em; color:rgba(28, 25, 29, 0.55); } .ds-ghost-hand { display:block; font-family:var(--font-hand, 'Caveat', cursive); font-size:30px; line-height:1.1; color:rgba(28, 25, 29, 0.8); } .ds-ghost-label { display:block; margin-top:8px; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:var(--color-muted, #524652); }"
+    },
+    {
+      "name": "Memory Dialog",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Focus-trapped chapter popup with a pale scrim, photo well, and ink reading side.",
+      "html": "<div class=\"ds-dialog-wrap\"><div class=\"ds-dialog-scrim\"></div><div class=\"ds-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"ds-memory-title\"><div class=\"ds-dialog-well\"><div class=\"ds-photo-frame\"><img src=\"/memories/memory-1.jpeg\" alt=\"One of our little memories from month 2\" /></div></div><div class=\"ds-dialog-copy\"><div class=\"ds-dialog-head\"><span class=\"ds-dialog-kicker\">chapter 02</span><button class=\"ds-dialog-close\" aria-label=\"Close memory\">✕</button></div><h2 id=\"ds-memory-title\" class=\"ds-dialog-title\">Month 2 — Falling Deeper </h2><p class=\"ds-dialog-body\">We were falling for each other more and more. Every conversation and every little moment brought us closer.</p></div></div></div>",
+      "css": ".ds-dialog-wrap { position:relative; display:grid; width:100%; min-height:460px; place-items:center; padding:24px; font-family:var(--font-sans, 'Manrope', ui-sans-serif, system-ui, sans-serif); } .ds-dialog-scrim { position:absolute; inset:0; background:rgba(255, 255, 255, 0.5); backdrop-filter:blur(12px); } .ds-dialog { position:relative; z-index:1; display:grid; width:100%; max-width:896px; max-height:92svh; overflow:hidden; grid-template-columns:1fr; border:1px solid rgba(255, 255, 255, 0.7); border-radius:16px; background:var(--color-ink-soft, rgba(255, 255, 255, 0.45)); color:var(--color-paper, #1c191d); box-shadow:0 24px 70px rgba(28, 25, 29, 0.16); } .ds-dialog-well { display:grid; min-height:230px; place-items:center; padding:24px; background:rgba(255, 255, 255, 0.3); } .ds-dialog-copy { padding:28px; } .ds-dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; } .ds-dialog-kicker { font-family:var(--font-hand, 'Caveat', cursive); font-size:30px; color:var(--color-accent, #7d5a78); } .ds-dialog-close { display:grid; width:40px; height:40px; flex:none; place-items:center; border:1px solid rgba(255, 255, 255, 0.7); border-radius:50%; background:transparent; color:var(--color-paper, #1c191d); cursor:pointer; transition:border-color 220ms ease, color 220ms ease; } .ds-dialog-close:hover { border-color:var(--color-accent, #7d5a78); color:var(--color-accent, #7d5a78); } .ds-dialog-close:focus-visible { outline:2px solid var(--color-accent, #7d5a78); outline-offset:4px; } .ds-dialog-title { margin:32px 0 24px; font-family:var(--font-display, 'Gloock', Georgia, serif); font-size:30px; font-weight:400; line-height:1.15; letter-spacing:-0.03em; } .ds-dialog-body { max-width:52ch; margin:0; font-size:15px; line-height:1.85; color:rgba(28, 25, 29, 0.85); } @media (min-width: 640px) { .ds-photo-frame { aspect-ratio:4 / 3; } .ds-dialog { grid-template-columns:1fr 1fr; } .ds-dialog-well { min-height:460px; padding:32px; } .ds-dialog-copy { padding:40px; } .ds-dialog-title { font-size:36px; } }"
+    },
+    {
+      "name": "Journey Route",
+      "kind": "custom",
+      "refersTo": "memory-pill",
+      "description": "The signature scroll-scrubbed plum line with an unlit ghost underlay.",
+      "html": "<svg class=\"ds-route\" viewBox=\"0 0 2400 560\" preserveAspectRatio=\"none\" fill=\"none\" aria-hidden=\"true\"><path class=\"ds-route-ghost\" d=\"M 160 280 C 280 280, 360 150, 500 150 C 640 150, 720 420, 840 420 C 960 420, 1040 160, 1180 160 C 1320 160, 1400 400, 1520 400 C 1640 400, 1720 170, 1860 170 C 2000 170, 2080 350, 2200 350\"/><path class=\"ds-route-live\" pathLength=\"1\" d=\"M 160 280 C 280 280, 360 150, 500 150 C 640 150, 720 420, 840 420 C 960 420, 1040 160, 1180 160 C 1320 160, 1400 400, 1520 400 C 1640 400, 1720 170, 1860 170 C 2000 170, 2080 350, 2200 350\"/></svg>",
+      "css": ".ds-route { display:block; width:100%; height:220px; } .ds-route-ghost { stroke:rgba(28, 25, 29, 0.18); stroke-width:2; stroke-linecap:round; } .ds-route-live { stroke:var(--color-accent, #7d5a78); stroke-width:4; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; opacity:0.85; filter:drop-shadow(0 0 10px rgba(125, 90, 120, 0.28)); }"
+    },
+    {
+      "name": "Liquid Glass Wordmark Footer",
+      "kind": "footer",
+      "refersTo": "site-footer",
+      "description": "21st-style thick floating liquid-glass footer card adapted from Automate Flows w/ Troy (MIT). It uses w-[calc(100%_-_4rem)] max-w-[1120px] mx-auto mb-6 with 28px corners, py-16/px-12 padding, and forced SVG optical displacement (effectMode svg, LiquidGL optics, feDisplacementMap, zero blur/frost) over the fixed floral backdrop. It stacks a 120px/900 black Manrope 7 over accent-ink months, pairs a Caveat dedication with the exact Manrope credit \"Website built and designed by PIYUSH PATEL\" with a forced-line 72px/900 black name, keeps the original metadata row, quiet pointer lens, and merged skiper25 droplet at the top-right edge. Every text node is deep charcoal #1c191d except months in #573c55.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-shell\"><div class=\"ds-footer-card\" data-liquid-glass><div class=\"ds-footer-top\"><p class=\"ds-footer-dedication\">kind gift to Akshat and Divyana</p><div class=\"ds-footer-wordmark\"><span class=\"ds-seven\">7</span><span class=\"ds-months\">months</span></div></div><h2 class=\"ds-footer-credit\"><span class=\"ds-footer-prefix\">Website built and designed by</span> <span class=\"ds-footer-name\">PIYUSH PATEL</span></h2><div class=\"ds-footer-bottom\"><span>Made especially for Divyana • 01 November • 7 Months</span></div></div></div></footer>",
+      "css": ".ds-footer { width:100%; padding-top:64px; } .ds-footer-shell { position:relative; width:calc(100% - 4rem); max-width:1120px; margin:0 auto 24px; } .ds-footer-card { position:relative; width:100%; border-radius:28px; background:rgba(255,255,255,0.45); border:1px solid rgba(255,255,255,0.7); padding:64px 48px; overflow:hidden; backdrop-filter:none; } /* simple-liquid-glass: effectMode=svg, mobileFallback=svg, refraction=lens, optics=liquidgl, scale=140, displace=5, frost=0, blur=0, saturation=135; backdrop=#floral-backdrop; no blur() or feGaussianBlur. */ .ds-footer-top { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:24px; row-gap:20px; padding-right:64px; } .ds-footer-dedication { padding-top:4px; font-family:var(--font-hand,\"Caveat\"),cursive; font-size:24px; line-height:1.1; color:#1c191d; } .ds-footer-wordmark { text-align:right; font-optical-sizing:auto; } .ds-seven { display:block; font-family:var(--font-sans,\"Manrope\"),sans-serif; font-size:120px; font-weight:900; line-height:1; letter-spacing:-0.085em; color:#1c191d; } .ds-months { display:block; margin-top:4px; font-family:var(--font-sans,\"Manrope\"),sans-serif; font-size:clamp(1rem,2.2vw,1.5rem); font-weight:600; line-height:1; letter-spacing:0.28em; text-transform:uppercase; color:#573c55; } .ds-footer-credit { margin-top:16px; font-family:var(--font-sans,\"Manrope\"),sans-serif; font-optical-sizing:auto; } .ds-footer-prefix { font-size:clamp(1rem,2.4vw,1.5rem); font-weight:600; line-height:1; letter-spacing:-0.015em; font-optical-sizing:auto; color:#1c191d; } .ds-footer-name { display:block; margin-top:12px; font-size:72px; font-weight:900; line-height:1; letter-spacing:-0.06em; font-optical-sizing:auto; color:#1c191d; text-shadow:0 1px 0 rgba(255,255,255,0.6),0 8px 20px rgba(28,25,29,0.1); } .ds-footer-bottom { display:flex; margin-top:32px; padding-top:20px; border-top:1px solid rgba(28,25,29,0.15); color:#1c191d; font-size:11px; letter-spacing:0.26em; text-transform:uppercase; } @media(min-width:640px) { .ds-footer-dedication { font-size:28px; } } @media(max-width:640px) { .ds-footer-card { padding:56px 24px; } .ds-footer-top { padding-right:0; } .ds-footer-bottom { font-size:10px; letter-spacing:0.24em; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Light Glass Traced Route",
+    "overview": "This is a private anniversary keepsake built as one continuous traced journey, not a stack of letters. The pastel floral photograph is the atmosphere: fixed, covered, centred, and shown at full natural brightness with no tint, veil, blur, or dark layer above it. Deep charcoal ink type, muted slate-plum secondary copy, and one dusty-plum accent sit on translucent white glass, so the page feels open and personal on a phone or laptop. The seven months live on a pinned horizontal route; opening a pill is the reward for following it.\n\nThe material language is deliberate: frosted white pills float along the drawn line, real photographs wear translucent white mats, and chapters without a saved photo get designed ghost cells instead of borrowed images. Gloock carries the display lines, Manrope the reading copy, and Caveat the private asides. Small letter-spaced labels, white hairlines, and a static word rail make the open floral field feel curated rather than empty. Decorative hearts and romantic emoji were replaced with quiet dots and stars; the story copy itself is intact.\n\nAll copy and the four JPEGs are author-supplied: the images in `public/memories/` were extracted from data URIs embedded in the original `Divyana_7_Month_Anniversary_Fixed_Button.html` (memory-1 from the Month 2 caption; memory-2/3/4 from the Month 6 caption). Type comes from Google Fonts — Gloock, Manrope, and Caveat — loaded in `index.html`. Sound is opt-in and motion has a reduced path, so the keepsake stays gentle on repeat visits.",
+    "keyCharacteristics": [
+      "One continuous scroll-scrubbed route instead of seven stacked cards.",
+      "Three distinct type voices: Gloock display, Manrope reading copy, Caveat marginalia.",
+      "Frosted white glass pills, cards, and photo mats over an un-tinted, fixed floral field.",
+      "Honest ghost cells for the five months with no saved photograph.",
+      "One dusty-plum accent for guidance and deliberate emphasis; no second hue competes with it."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Dusty plum belongs to guidance, interaction, and deliberate emphasis. It never becomes a large background field, and no second hue competes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Voice Rule",
+        "body": "Gloock declares, Manrope explains, Caveat whispers. Never replace a handwritten aside with either of the other two faces.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide-Tracking Rule",
+        "body": "Small caps are 11px, uppercase, semibold, and tracked at least 0.2em; wider 0.26–0.34em is used for rails and dates. Sentence-case text never wears this treatment.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pooled-Light Rule",
+        "body": "Depth comes from offset ink halos, white hairlines, and translucent glass over the untouched floral field. Never stack dark cards or paint a tint over the photograph to imply hierarchy.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Five-Border Rule",
+        "body": "Real photos wear a 5px translucent white mat with 4px corners; chapters without a photo get a 12px dashed ghost cell with plum rings. Never substitute an image the author did not supply.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Rounded Action Rule",
+        "body": "Actions and month markers are pills or circles; structural containers are 16px rounded with a hairline white border.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** leave `Florals Jpg Vol1 4.jpg` fully un-tinted, unblurred, and undarkened; the image supplies the atmosphere.",
+      "**Do** reserve dusty plum for the route, borders, selection, focus ring, primary actions, and deliberate letter emphasis.",
+      "**Do** use accent ink (`#573c55`) rather than the raw accent for small plum text over the image, so it clears 4.5:1.",
+      "**Do** give real photographs a 5px translucent white mat with 4px corners and the `0 20px 55px rgba(28, 25, 29, 0.16)` halo.",
+      "**Do** use the designed dashed ghost cell with plum rings for any month without a saved photo.",
+      "**Do** keep the song behind an explicit Play click and let the floating pill remain reachable at every scroll position.",
+      "**Do** check `useReducedMotion()` at every animated surface: zero the transforms, disable autoplay, and swap the pinned route for the sideways tray.",
+      "**Do** use quiet dots and stars for decoration, not hearts or romantic emoji."
+    ],
+    "donts": [
+      "**Don't** add a `body::before` tint, gradient veil, dark scrim, opacity layer, or blur above the photograph.",
+      "**Don't** use dark forest or charcoal surfaces such as `#141916` or `#1e2621`; glass is always translucent white with ink text.",
+      "**Don't** replace Caveat handwriting with Gloock or Manrope; the private notes are a separate voice.",
+      "**Don't** use neon, rose, gold, or a second accent hue; every surface and accent comes from the Ink & Bloom variables.",
+      "**Don't** turn the full-motion journey into vertical cards — vertical scroll becomes horizontal travel along one line.",
+      "**Don't** autoplay the song or keep scroll-scrubbed motion under `prefers-reduced-motion`.",
+      "**Don't** add photographs beyond the four author-supplied JPEGs, and don't republish the direction contract in browser-delivered files."
+    ]
+  }
+}
