@@ -1,52 +1,40 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { animate, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 type PageLoaderProps = {
+  progress: number;
+  isReady: boolean;
   onComplete: () => void;
 };
 
 /**
- * Luminous editorial entrance curtain: counts briskly from 01 to 07 over a
- * hairline plum progress rule, then sweeps upward to hand off to the hero.
+ * The entrance curtain tracks decoded page assets and web fonts before handing
+ * the visitor to the already-mounted page.
  */
-export default function PageLoader({ onComplete }: PageLoaderProps) {
+export default function PageLoader({ progress, isReady, onComplete }: PageLoaderProps) {
   const reduced = useReducedMotion();
   const [step, setStep] = useState(1);
 
   useEffect(() => {
-    if (reduced) {
-      onComplete();
-      return;
-    }
-
+    if (reduced) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    let exitTimer: number | undefined;
-    const controls = animate(1, 7, {
-      duration: 2.45,
-      ease: [0.25, 0.9, 0.35, 1],
-      onUpdate: (latest) => {
-        const next = Math.min(7, Math.max(1, Math.round(latest)));
-        setStep((prev) => (prev === next ? prev : next));
-      },
-      onComplete: () => {
-        setStep(7);
-        exitTimer = window.setTimeout(() => {
-          document.body.style.overflow = previousOverflow;
-          onComplete();
-        }, 450);
-      },
-    });
-
     return () => {
-      controls.stop();
-      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
       document.body.style.overflow = previousOverflow;
     };
-  }, [reduced, onComplete]);
+  }, [reduced]);
+
+  useEffect(() => {
+    const next = isReady ? 7 : Math.min(6, Math.max(1, Math.ceil(progress * 6)));
+    setStep(next);
+    if (!isReady) return;
+
+    const exitTimer = window.setTimeout(onComplete, 250);
+    return () => window.clearTimeout(exitTimer);
+  }, [isReady, onComplete, progress]);
 
   if (reduced) return null;
 
@@ -92,8 +80,8 @@ export default function PageLoader({ onComplete }: PageLoaderProps) {
           <motion.div
             className="h-full w-full origin-left bg-accent"
             initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 2.45, ease: [0.25, 0.9, 0.35, 1] }}
+            animate={{ scaleX: isReady ? 1 : progress }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
           />
         </div>
 

@@ -1,8 +1,6 @@
 'use client';
 
 import { motion, useReducedMotion, type Variants } from 'motion/react';
-import { LiquidGlassInteractive } from 'simple-liquid-glass/interactive';
-import { glassCardProps } from '../lib/glass';
 import { months } from '../data/story';
 
 const featured = [months[0], months[1], months[6]];
@@ -15,12 +13,10 @@ export default function Highlights() {
     hidden: {
       opacity: 0.9,
       y: reduced ? 0 : 26,
-      filter: reduced ? 'blur(0px)' : 'blur(5px)',
     },
     visible: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       transition: reduced
         ? { duration: 0 }
         : { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
@@ -36,17 +32,15 @@ export default function Highlights() {
 
   const card: Variants = {
     hidden: {
-      opacity: 0.9,
-      y: reduced ? 0 : 36,
-      filter: reduced ? 'blur(0px)' : 'blur(8px)',
+      opacity: 0.82,
+      y: reduced ? 0 : 24,
     },
     visible: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       transition: reduced
         ? { duration: 0 }
-        : { type: 'spring', stiffness: 92, damping: 21, mass: 0.9 },
+        : { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -73,13 +67,8 @@ export default function Highlights() {
         className="grid gap-5 lg:grid-cols-[1.35fr_1fr]"
       >
         <motion.article variants={card} className="group relative">
-          <LiquidGlassInteractive
-            {...glassCardProps}
-            radius={16}
-            className="soft-shadow h-full"
-            style={{ width: '100%' }}
-          >
-            <div className="overflow-hidden rounded-2xl">
+          <div className="h-full overflow-hidden rounded-2xl border border-white/70 bg-white/45">
+            <div>
               <div className="photo-frame m-5 aspect-[16/10] rotate-[-1deg]">
                 <img src="/memories/memory-1.jpeg" alt="One of our little memories from month 2" />
               </div>
@@ -96,19 +85,14 @@ export default function Highlights() {
                 </p>
               </div>
             </div>
-          </LiquidGlassInteractive>
+          </div>
         </motion.article>
 
         <div className="grid gap-5">
           {[featured[0], featured[2]].map((month) => (
             <motion.article key={month.number} variants={card} className="relative">
-              <LiquidGlassInteractive
-                {...glassCardProps}
-                radius={16}
-                className="h-full"
-                style={{ width: '100%' }}
-              >
-                <div className="overflow-hidden rounded-2xl p-7 sm:p-9">
+              <div className="h-full overflow-hidden rounded-2xl border border-white/70 bg-white/45">
+                <div className="p-7 sm:p-9">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-display text-5xl tracking-[-0.05em] text-paper/55">
                       {month.number}
@@ -122,7 +106,7 @@ export default function Highlights() {
                     {month.body}
                   </p>
                 </div>
-              </LiquidGlassInteractive>
+              </div>
             </motion.article>
           ))}
         </div>

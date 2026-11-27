@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, useReducedMotion } from 'motion/react';
 import Hero from './components/Hero';
 import Letter from './components/Letter';
@@ -10,11 +10,67 @@ import PageLoader from './components/PageLoader';
 import { Skiper25 } from './components/Skiper25';
 import SiteFooter from './components/SiteFooter';
 
+const PRELOAD_IMAGES = [
+  '/floral-backdrop.webp',
+  '/memories/memory-1.jpeg',
+  '/memories/memory-2.jpeg',
+  '/memories/memory-3.jpeg',
+  '/memories/memory-4.jpeg',
+];
+
+const preloadImage = (src: string) =>
+  new Promise<void>((resolve) => {
+    const image = new Image();
+    const finish = () => {
+      void image.decode().catch(() => undefined).finally(resolve);
+    };
+
+    image.onload = finish;
+    image.onerror = () => resolve();
+    image.src = src;
+
+    if (image.complete) finish();
+  });
+
 export default function App() {
   const footerRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [showLoader, setShowLoader] = useState(() => !reduced);
   const [heroReady, setHeroReady] = useState(() => Boolean(reduced));
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [siteReady, setSiteReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    let completed = 0;
+    const fontsReady = document.fonts
+      ? Promise.all([
+          document.fonts.load('400 16px "Gloock"'),
+          document.fonts.load('400 16px "Manrope"'),
+          document.fonts.load('400 16px "Caveat"'),
+        ]).then(() => document.fonts.ready)
+      : Promise.resolve();
+    const tasks = [
+      ...PRELOAD_IMAGES.map(preloadImage),
+      fontsReady,
+    ];
+
+    const updateProgress = () => {
+      completed += 1;
+      if (!cancelled) setLoadProgress(completed / tasks.length);
+    };
+
+    tasks.forEach((task) => {
+      void task.then(updateProgress, updateProgress);
+    });
+    void Promise.allSettled(tasks).then(() => {
+      if (!cancelled) setSiteReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleLoaderComplete = useCallback(() => {
     setShowLoader(false);
@@ -25,7 +81,11 @@ export default function App() {
     <>
       <AnimatePresence>
         {showLoader && !reduced && (
-          <PageLoader onComplete={handleLoaderComplete} />
+          <PageLoader
+            progress={loadProgress}
+            isReady={siteReady}
+            onComplete={handleLoaderComplete}
+          />
         )}
       </AnimatePresence>
       <div id="floral-backdrop" aria-hidden="true" className="floral-backdrop" />

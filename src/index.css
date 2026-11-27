@@ -58,7 +58,7 @@ body {
   z-index: 0;
   pointer-events: none;
   background-color: var(--bg-primary);
-  background-image: url('/Florals%20Jpg%20Vol1%204.jpg');
+  background-image: url('/floral-backdrop.webp');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
