@@ -24,7 +24,10 @@ export const MusicToggleButton = ({
 }: MusicToggleButtonProps) => (
   <motion.button
     type="button"
-    onClick={onToggle}
+    onClick={(event) => {
+      event.stopPropagation();
+      onToggle();
+    }}
     aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
     aria-pressed={isPlaying}
     whileTap={reduced ? undefined : { scale: 0.94 }}

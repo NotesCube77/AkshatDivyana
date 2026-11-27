@@ -253,6 +253,7 @@ const Skiper25 = ({ footerRef }: Skiper25Props) => {
             <LiquidGlassInteractive
               {...glassSurfaceProps}
               className="floating-glass"
+              onClick={togglePlay}
               glassColor="rgba(255, 255, 255, 0.34)"
               clickRipple="drop"
               rippleIntensity={0.45}
